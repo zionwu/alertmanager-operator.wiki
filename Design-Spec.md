@@ -3,7 +3,7 @@
 This spec decribes what we are going to do and how we have done it on the current stage.
 
 ## Overview
-For details about functionality, please refer to the [design doc](./Monitoring-Design.docx)
+For details about functionality, please refer to this [doc](./Monitoring-Design.docx)
 
 The monitoring contains two seperate stacks. One is for alerting with built-in monitoring, which is using AlertManager and will be on by default. The other is using Prometheus, which user can monitor their own endpoints and add custom alert rules. 
 

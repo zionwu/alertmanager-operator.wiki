@@ -150,19 +150,16 @@ if any container in the pod is not in running state.
 
 #### deployment
 condition.Type == "Available" and condition.Status ==  False
-
-#### replicaSet
-status.AvailableReplicas is less than spec.replica.
-
-#### replicationController
-status.AvailableReplicas is less than spec.replica.
+use status.availableReplicas and spec.replica
+x% of replica unavailable
 
 #### daemonSet
 status.NumberAvailable is less than status.DesiredNumberScheduled.
+x% of replica unavailable
 
 #### statefuleSet
 status.ReadyReplicas is less than spec.Replicas
-
+x% of replica unavailable
 
 ### AlertManager Operator
 The AlertManager Operator has the following fucntionality:

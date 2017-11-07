@@ -24,10 +24,7 @@ architecture:
 ### CRD
 
 #### Notifier
-changes:
-1. "spec" is removed
-2. label is removed
-3. the scope is changed to Cluster
+
 
 ```yaml
 apiVersion: apiextensions.k8s.io/v1beta1
@@ -77,9 +74,6 @@ pagerdutyConfig:
 ```
 
 #### Recipient
-changes:
-1. "spec" is removed
-2. label is removed
 
 
 ``` yaml
@@ -113,11 +107,6 @@ pagerdutyRecipient:
 ```
 
 #### Alert:
-changes:
-1. "spec" is removed
-2. label is removed
-3. "spec.name" is changed to "description" to avoid confusion.
-
 
 ```yaml
 apiVersion: apiextensions.k8s.io/v1beta1
@@ -139,23 +128,40 @@ kind: Alert
 metadata:
   name: uuid
 
-description: Alert for my service
-sendResolved: false
+description: asd
 severity: critical
-object: service
-objecID: 1s1
-#only one rule can be set per Alert, below shows all the cases
-hostRule:
-  PercentageOfDisconnected: 30
-customAlertRule:
-  expression: rate(http_request{code=500} 5m ) > 100 
-serviceRule:
-  unhealthyPercentage: 80
-recipientID: 121234asdfasdf234
+targetType: pod/node/deployment/statefulSet/daemonSet/replicationController/replicaSet
+targetId: 1s1
+nodeRule: Ready/DiskPressure/MemoryPressure/OutOfDisk
+recipientID: testabc
 ````
 
+### Alert rule
 
+#### node
+use conditions in status:    
+1. when Ready is False    
+2. when DiskPressure is True   
+3. when MemoryPressure is True   
+4. when OutOfDisk is True   
 
+#### pod
+if any container in the pod is not in running state.
+
+#### deployment
+condition.Type == "Available" and condition.Status ==  False
+
+#### replicaSet
+status.AvailableReplicas is less than spec.replica.
+
+#### replicationController
+status.AvailableReplicas is less than spec.replica.
+
+#### daemonSet
+status.NumberAvailable is less than status.DesiredNumberScheduled.
+
+#### statefuleSet
+status.ReadyReplicas is less than spec.Replicas
 
 
 ### AlertManager Operator
@@ -281,12 +287,4 @@ The Prometheus Operator has not yet been implemented. The original desigin is:
 1. Provider GDAPI for UI to operate the endpoint CRD.
 2. watch rancher metadata, find out the ip and port for the endppint and make change to configuration.
 3. watch Alert CRD, if there is custom alert rules add it to the configuration.
-
-
-
-
-
-
-
-
 

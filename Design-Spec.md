@@ -157,7 +157,7 @@ x% of replica unavailable
 status.NumberAvailable is less than status.DesiredNumberScheduled.    
 x% of replica unavailable    
 
-#### statefuleSet
+#### statefulSet
 status.ReadyReplicas is less than spec.Replicas     
 x% of replica unavailable   
 

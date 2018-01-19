@@ -15,7 +15,7 @@
       "smtpUsername":"admin",
       "smtpPassword":"admin",
       "smtpTo":"admin@test.com",
-      "requireTLS":trueå
+      "requireTLS":true
    }
 }
 ```

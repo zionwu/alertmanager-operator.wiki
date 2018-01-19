@@ -14,7 +14,7 @@
       "smtpPort":"465",
       "smtpUsername":"admin",
       "smtpPassword":"admin",
-      "smtpTo":"admin@test.com",
+      "receiver":"admin@test.com",
       "requireTLS":true
    }
 }

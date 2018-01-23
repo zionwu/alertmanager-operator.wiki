@@ -91,12 +91,10 @@ DELETE /v3/clusters/cluster-id/alerting/v1/notifiers/{id}
    "targetID":"wl123",
    "targetSelector":[
       {
-         "label":"a",
-         "value":"b"
+         "a":"b"
       },
       {
-         "label":"c",
-         "value":"d"
+         "c":"d"
       }
    ],
    "podRule":{

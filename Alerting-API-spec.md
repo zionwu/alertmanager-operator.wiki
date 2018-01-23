@@ -103,7 +103,7 @@ DELETE /v3/clusters/cluster-id/alerting/v1/notifiers/{id}
       "unhealthy":true
    },
    "workloadRule":{
-      "unavailabePercentage":30
+      "unavailablePercentage":30
    },
    "nodeRule":{}, // TBD
    "startedAt":"2018-01-15T23:47:00Z",

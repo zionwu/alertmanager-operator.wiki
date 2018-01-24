@@ -425,6 +425,298 @@ DELETE /v3/clusters/cluster-id/alerting/v1/notifiers/{id}
 
 ## Alert
 
+### Schema
+```
+{
+    "actions": {},
+    "baseType": "schema",
+    "collectionFilters": {
+        "creatorId": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "description": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "displayName": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "initialWait": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "namespaceId": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "notifierId": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "repeatInterval": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "severity": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "startedAt": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "state": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "targetID": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "targetType": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "uuid": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        }
+    },
+    "collectionMethods": [
+        "GET",
+        "POST"
+    ],
+    "id": "alert",
+    "links": {
+        "collection": "http://127.0.0.1:8888/v1/alerting.cattle.io/alerts",
+        "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/schemas/alert"
+    },
+    "pluralName": "alerts",
+    "resourceActions": {
+        "activate": {},
+        "deactivate": {},
+        "mute": {},
+        "unmute": {}
+    },
+    "resourceFields": {
+        "annotations": {
+            "create": true,
+            "nullable": true,
+            "type": "map[string]",
+            "update": true
+        },
+        "created": {
+            "create": false,
+            "nullable": true,
+            "type": "date",
+            "update": false
+        },
+        "creatorId": {
+            "create": false,
+            "type": "reference[user]",
+            "update": false
+        },
+        "description": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "displayName": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "initialWait": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "labels": {
+            "create": true,
+            "nullable": true,
+            "type": "map[string]",
+            "update": true
+        },
+        "name": {
+            "create": true,
+            "nullable": true,
+            "type": "dnsLabel",
+            "update": false
+        },
+        "namespaceId": {
+            "create": true,
+            "nullable": true,
+            "required": true,
+            "type": "reference[namespace]",
+            "update": false
+        },
+        "nodeRule": {
+            "create": true,
+            "nullable": true,
+            "type": "nodeRule",
+            "update": true
+        },
+        "notifierId": {
+            "create": true,
+            "type": "reference[notifier]",
+            "update": true
+        },
+        "ownerReferences": {
+            "create": false,
+            "nullable": true,
+            "type": "array[ownerReference]",
+            "update": false
+        },
+        "podRule": {
+            "create": true,
+            "nullable": true,
+            "type": "podRule",
+            "update": true
+        },
+        "removed": {
+            "create": false,
+            "nullable": true,
+            "type": "date",
+            "update": false
+        },
+        "repeatInterval": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "severity": {
+            "create": true,
+            "options": [
+                "info",
+                "critical",
+                "warning"
+            ],
+            "type": "enum",
+            "update": true
+        },
+        "startedAt": {
+            "create": false,
+            "nullable": true,
+            "type": "string",
+            "update": false
+        },
+        "state": {
+            "create": false,
+            "nullable": true,
+            "type": "string",
+            "update": false
+        },
+        "targetID": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "targetSelector": {
+            "create": true,
+            "nullable": true,
+            "type": "map[string]",
+            "update": true
+        },
+        "targetType": {
+            "create": true,
+            "options": [
+                "node",
+                "pod",
+                "workload"
+            ],
+            "type": "enum",
+            "update": true
+        },
+        "uuid": {
+            "create": false,
+            "nullable": true,
+            "type": "string",
+            "update": false
+        },
+        "workloadRule": {
+            "create": true,
+            "nullable": true,
+            "type": "workloadRule",
+            "update": true
+        }
+    },
+    "resourceMethods": [
+        "GET",
+        "PUT",
+        "DELETE"
+    ],
+    "type": "schema",
+    "version": {
+        "group": "alerting.cattle.io",
+        "path": "/v1/alerting.cattle.io",
+        "subContext": {
+            "clusters": true
+        },
+        "version": "v1"
+    }
+}
+
+```
+
 
 ### Example
 ```

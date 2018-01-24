@@ -2,56 +2,404 @@
 
 ## Notifier
 
-### 
-
-* Email
+### Schema
+notifier:    
 ```
 {
-   "displayName":"EmailNotififer",
-   "description":"This is a email notifier",
-   "emailConfig":{
-      "smtpHost":"192.168.1.121",
-      "smtpPort":"465",
-      "smtpUsername":"admin",
-      "smtpPassword":"admin",
-      "receiver":"admin@test.com",
-      "requireTLS":true
-   }
+    "actions": {},
+    "baseType": "schema",
+    "collectionActions": {
+        "test": {
+            "input": "notifier"
+        }
+    },
+    "collectionFilters": {
+        "creatorId": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "description": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "displayName": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "namespaceId": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        },
+        "uuid": {
+            "modifiers": [
+                "eq",
+                "ne",
+                "in",
+                "notin"
+            ]
+        }
+    },
+    "collectionMethods": [
+        "GET",
+        "POST"
+    ],
+    "id": "notifier",
+    "links": {
+        "collection": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers",
+        "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/schemas/notifier"
+    },
+    "pluralName": "notifiers",
+    "resourceFields": {
+        "annotations": {
+            "create": true,
+            "nullable": true,
+            "type": "map[string]",
+            "update": true
+        },
+        "created": {
+            "create": false,
+            "nullable": true,
+            "type": "date",
+            "update": false
+        },
+        "creatorId": {
+            "create": false,
+            "type": "reference[user]",
+            "update": false
+        },
+        "description": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "displayName": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "emailConfig": {
+            "create": true,
+            "nullable": true,
+            "type": "emailConfig",
+            "update": true
+        },
+        "labels": {
+            "create": true,
+            "nullable": true,
+            "type": "map[string]",
+            "update": true
+        },
+        "name": {
+            "create": true,
+            "nullable": true,
+            "type": "dnsLabel",
+            "update": false
+        },
+        "namespaceId": {
+            "create": true,
+            "nullable": true,
+            "required": true,
+            "type": "reference[namespace]",
+            "update": false
+        },
+        "ownerReferences": {
+            "create": false,
+            "nullable": true,
+            "type": "array[ownerReference]",
+            "update": false
+        },
+        "pagerdutyConfig": {
+            "create": true,
+            "nullable": true,
+            "type": "pagerdutyConfig",
+            "update": true
+        },
+        "removed": {
+            "create": false,
+            "nullable": true,
+            "type": "date",
+            "update": false
+        },
+        "slackConfig": {
+            "create": true,
+            "nullable": true,
+            "type": "slackConfig",
+            "update": true
+        },
+        "uuid": {
+            "create": false,
+            "nullable": true,
+            "type": "string",
+            "update": false
+        },
+        "webhookConfig": {
+            "create": true,
+            "nullable": true,
+            "type": "webhookConfig",
+            "update": true
+        }
+    },
+    "resourceMethods": [
+        "GET",
+        "PUT",
+        "DELETE"
+    ],
+    "type": "schema",
+    "version": {
+        "group": "alerting.cattle.io",
+        "path": "/v1/alerting.cattle.io",
+        "subContext": {
+            "clusters": true
+        },
+        "version": "v1"
+    }
 }
 ```
 
-* Slack
+emailConfig:    
 ```
 {
-   "displayName":"SlackNotififer",
-   "description":"This is a slack notifier",
-   "slackConfig":{
-      "webhookURL":"slack.com/xxx"
-      "channel": "#test"
-   }
+    "actions": {},
+    "baseType": "schema",
+    "id": "emailConfig",
+    "links": {
+        "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/schemas/emailConfig"
+    },
+    "pluralName": "emailConfigs",
+    "resourceFields": {
+        "receiver": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "requireTLS": {
+            "create": true,
+            "nullable": true,
+            "type": "boolean",
+            "update": true
+        },
+        "smtpHost": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "smtpPassword": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "smtpPort": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "smtpUsername": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        }
+    },
+    "type": "schema",
+    "version": {
+        "group": "alerting.cattle.io",
+        "path": "/v1/alerting.cattle.io",
+        "subContext": {
+            "clusters": true
+        },
+        "version": "v1"
+    }
 }
+
 ```
 
-* Pagerduty
+pagerdutyConfig:
 ```
 {
-   "displayName":"PagerdutyNotififer",
-   "description":"This is a pagerduty notifier",
-   "pagerdutyConfig":{
-      "serviceKey":"xxxxx"
-   }
+    "actions": {},
+    "baseType": "schema",
+    "id": "pagerdutyConfig",
+    "links": {
+        "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/schemas/pagerdutyConfig"
+    },
+    "pluralName": "pagerdutyConfigs",
+    "resourceFields": {
+        "serviceKey": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        }
+    },
+    "type": "schema",
+    "version": {
+        "group": "alerting.cattle.io",
+        "path": "/v1/alerting.cattle.io",
+        "subContext": {
+            "clusters": true
+        },
+        "version": "v1"
+    }
 }
+
 ```
 
-* Webhook
+slackConfig:    
 ```
 {
-   "displayName":"WebhookNotififer",
-   "description":"This is a webhook notifier",
-   "webhookConfig":{
-      "url":"xxxxx"
-   }
+    "actions": {},
+    "baseType": "schema",
+    "id": "slackConfig",
+    "links": {
+        "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/schemas/slackConfig"
+    },
+    "pluralName": "slackConfigs",
+    "resourceFields": {
+        "channel": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        },
+        "webhookURL": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        }
+    },
+    "type": "schema",
+    "version": {
+        "group": "alerting.cattle.io",
+        "path": "/v1/alerting.cattle.io",
+        "subContext": {
+            "clusters": true
+        },
+        "version": "v1"
+    }
 }
+
+```
+
+webhookConfig:
+```
+{
+    "actions": {},
+    "baseType": "schema",
+    "id": "webhookConfig",
+    "links": {
+        "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/schemas/webhookConfig"
+    },
+    "pluralName": "webhookConfigs",
+    "resourceFields": {
+        "url": {
+            "create": true,
+            "nullable": true,
+            "type": "string",
+            "update": true
+        }
+    },
+    "type": "schema",
+    "version": {
+        "group": "alerting.cattle.io",
+        "path": "/v1/alerting.cattle.io",
+        "subContext": {
+            "clusters": true
+        },
+        "version": "v1"
+    }
+}
+
+```
+
+
+### Example
+ 
+```
+{
+    "actions": {},
+    "createTypes": {
+        "notifier": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers"
+    },
+    "data": [
+        {
+            "actions": {},
+            "annotations": {},
+            "baseType": "notifier",
+            "created": "2018-01-23T22:33:59Z",
+            "createdTS": 1516746839000,
+            "creatorId": "",
+            "description": "test notifier",
+            "displayName": "webhook1",
+            "emailConfig": null,
+            "id": "default:notifier-l2gl5",
+            "links": {
+                "alerts": "http://127.0.0.1:8888/v1/alerting.cattle.io/alerts?notifierId=default%3Anotifier-l2gl5",
+                "remove": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers/default:notifier-l2gl5",
+                "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers/default:notifier-l2gl5",
+                "update": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers/default:notifier-l2gl5"
+            },
+            "name": "notifier-l2gl5",
+            "namespaceId": "default",
+            "pagerdutyConfig": null,
+            "removed": null,
+            "slackConfig": null,
+            "type": "notifier",
+            "uuid": "8114392b-008d-11e8-b712-0800276107d8",
+            "webhookConfig": {
+                "type": "/v1/alerting.cattle.io/schemas/webhookConfig",
+                "url": "abc.com"
+            }
+        }
+    ],
+    "filters": {
+        "creatorId": null,
+        "description": null,
+        "displayName": null,
+        "namespaceId": null,
+        "uuid": null
+    },
+    "links": {
+        "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifier"
+    },
+    "pagination": {
+        "limit": 1000
+    },
+    "resourceType": "notifier",
+    "sort": {
+        "links": {
+            "description": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifier?sort=description",
+            "displayName": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifier?sort=displayName",
+            "uuid": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifier?sort=uuid"
+        },
+        "order": "asc",
+        "reverse": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifier?order=desc"
+    },
+    "type": "collection"
+}
+
 ```
 
 ### 
@@ -78,7 +426,7 @@ DELETE /v3/clusters/cluster-id/alerting/v1/notifiers/{id}
 ## Alert
 
 
-### 
+### Example
 ```
 {
     "actions": {},

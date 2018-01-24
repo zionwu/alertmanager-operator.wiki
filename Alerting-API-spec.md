@@ -862,6 +862,5 @@ POST /v3/clusters/cluster-id/alerting/v1/alerts/{id}?action=unmute
 1. dns
 2. etcd
 3. controller manager
-4. nodes
-5. scheduler
-6. network
+4. scheduler
+5. network

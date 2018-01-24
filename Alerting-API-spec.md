@@ -813,6 +813,8 @@ DELETE /v3/clusters/cluster-id/alerting/v1/notifiers/{id}
 
 ```
 
+
+
 ###
 
 * List all alerts   
@@ -838,3 +840,28 @@ POST /v3/clusters/cluster-id/alerting/v1/alerts/{id}?action=mute
 
 * Unmute an alert    
 POST /v3/clusters/cluster-id/alerting/v1/alerts/{id}?action=unmute
+
+### Rule
+
+#### Pods 
+1. restart times in 5 mins
+2. running or not
+3. scheduled or not
+
+#### Workload
+1. actually replicas/desired replicas
+2. available replicas/desired replicas
+
+#### Nodes(from heapster/cadvisor, or build our own daemonset)
+1. %Disk
+2. %Mem
+3. %CPU
+4. Ready/Up/Down
+
+#### System services
+1. dns
+2. etcd
+3. controller manager
+4. nodes
+5. scheduler
+6. network

@@ -56,8 +56,8 @@ notifier:
         }
     },
     "collectionMethods": [
-        "GET",
-        "POST"
+        "POST",
+        "GET"
     ],
     "id": "notifier",
     "links": {
@@ -158,7 +158,6 @@ notifier:
         }
     },
     "resourceMethods": [
-        "GET",
         "PUT",
         "DELETE"
     ],
@@ -339,7 +338,9 @@ webhookConfig:
  
 ```
 {
-    "actions": {},
+    "actions": {
+        "test": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers?action=test"
+    },
     "createTypes": {
         "notifier": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers"
     },
@@ -351,15 +352,15 @@ webhookConfig:
             "created": "2018-01-23T22:33:59Z",
             "createdTS": 1516746839000,
             "creatorId": "",
-            "description": "test notifier",
+            "description": "test notifier23",
             "displayName": "webhook1",
             "emailConfig": null,
             "id": "default:notifier-l2gl5",
             "links": {
-                "alerts": "http://127.0.0.1:8888/v1/alerting.cattle.io/alerts?notifierId=default%3Anotifier-l2gl5",
-                "remove": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers/default:notifier-l2gl5",
-                "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers/default:notifier-l2gl5",
-                "update": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers/default:notifier-l2gl5"
+                "alerts": "http://127.0.0.1:8888/v1/alerting.cattle.io/alerts?notifierId=default%3Adefault%3Adefault%3Anotifier-l2gl5",
+                "remove": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers/default:default:default:notifier-l2gl5",
+                "self": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers/default:default:default:notifier-l2gl5",
+                "update": "http://127.0.0.1:8888/v1/alerting.cattle.io/notifiers/default:default:default:notifier-l2gl5"
             },
             "name": "notifier-l2gl5",
             "namespaceId": "default",
